@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+    <title>Travel Clearance Information Portal</title>
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;   /* light gray background */
+            color: #1e293b;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* ===== COLOR VARIABLES (navy, white, light gray) ===== */
+        :root {
+            --navy: #0b2a4a;
+            --navy-light: #1e3a5f;
+            --white: #ffffff;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-600: #475569;
+            --red-border: #b91c1c;
+            --shadow-sm: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            --shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+        }
+
+        /* ===== UTILITY / LAYOUT ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            padding: 4rem 0;
+            scroll-margin-top: 2rem;  /* for anchor links */
+        }
+
+        /* ===== TYPOGRAPHY ===== */
+        h1, h2, h3 {
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--navy);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            border-left: 6px solid var(--navy);
+            padding-left: 1rem;
+        }
+
+        .subhead {
+            font-size: 1.25rem;
+            color: var(--gray-600);
+            font-weight: 400;
+        }
+
+        /* ===== BUTTONS & INTERACTIONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background-color: var(--white);
+            color: var(--navy);
+            border: 1px solid var(--gray-200);
+            padding: 0.75rem 1.75rem;
+            font-weight: 500;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            font-size: 1rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary {
+            background-color: var(--navy);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 10px rgba(11,42,74,0.2);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--navy-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(11,42,74,0.25);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--navy);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: var(--gray-100);
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* ===== CARD STYLES ===== */
+        .card {
+            background: var(--white);
+            border-radius: 1.2rem;
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.25s;
+            border: 1px solid var(--gray-200);
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--navy-light);
+        }
+
+        /* highlight card for deadline */
+        .deadline-card {
+            background: var(--white);
+            border-left: 8px solid var(--navy);
+            border-radius: 1.2rem;
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            margin: 2rem 0;
+        }
+
+        /* red border notice */
+        .notice-box {
+            border: 2px solid var(--red-border);
+            background-color: #fff8f8;
+            border-radius: 1.5rem;
+            padding: 1.8rem 2rem;
+            margin: 2.5rem 0;
+            font-weight: 500;
+            box-shadow: 0 4px 12px rgba(185,28,28,0.05);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: linear-gradient(145deg, var(--white) 0%, var(--gray-100) 100%);
+            border-bottom: 1px solid var(--gray-200);
+            padding: 3rem 0 4rem 0;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            background-color: rgba(11,42,74,0.08);
+            color: var(--navy);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            align-self: flex-start;
+        }
+
+        /* ===== INFO SECTION PARAGRAPHS ===== */
+        .info-paragraph p {
+            margin-bottom: 1.2rem;
+            font-size: 1.1rem;
+        }
+
+        .info-paragraph p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* ===== COUNTDOWN TIMER ===== */
+        .timer-wrapper {
+            display: flex;
+            align-items: baseline;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            margin-top: 1.2rem;
+        }
+
+        .timer-display {
+            font-size: 2.3rem;
+            font-weight: 700;
+            font-family: monospace;
+            letter-spacing: 5px;
+            background: var(--navy);
+            color: white;
+            padding: 0.4rem 1.8rem;
+            border-radius: 60px;
+            box-shadow: inset 0 -2px 0 #1e3a5f;
+        }
+
+        .timer-label {
+            color: var(--gray-600);
+            font-weight: 500;
+        }
+
+        .deadline-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        /* ===== MODAL (hidden by default) ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            backdrop-filter: blur(3px);
+        }
+
+        .modal-card {
+            background: white;
+            max-width: 400px;
+            width: 90%;
+            padding: 2.2rem 1.8rem;
+            border-radius: 2rem;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+            text-align: center;
+            border: 2px solid var(--navy);
+            animation: modalPop 0.2s ease;
+        }
+
+        @keyframes modalPop {
+            0% { opacity: 0; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .modal-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .contact-detail {
+            background: var(--gray-100);
+            padding: 1rem;
+            border-radius: 1rem;
+            margin: 1.5rem 0;
+            font-size: 1.1rem;
+        }
+
+        .close-modal {
+            background: var(--gray-200);
+            border: none;
+            padding: 0.6rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .close-modal:hover {
+            background: var(--gray-600);
+            color: white;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--navy);
+            color: #cdd9e6;
+            padding: 2.5rem 0;
+            margin-top: 2rem;
+            text-align: center;
+            border-top: 4px solid #1e3a5f;
+        }
+
+        /* ===== RESPONSIVE FINE-TUNING ===== */
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            h2 { font-size: 1.8rem; }
+            .timer-display { font-size: 1.8rem; letter-spacing: 3px; }
+        }
+
+        /* smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MODAL (contact info) - hidden initially (kept for any future use, but no button triggers it now) -->
+    <div id="contactModal" class="modal" onclick="if(event.target===this) closeModal()">
+        <div class="modal-card">
+            <h3>📞 Contact Info</h3>
+            <div class="contact-detail">
+                <p><strong>Travel Clearance Helpline</strong></p>
+                <p>📧 clearance.info@travel.gov.pk</p>
+                <p>📞 +92 51 111 222 333</p>
+                <p>🕒 Mon-Fri 9am - 5pm</p>
+            </div>
+            <button class="close-modal" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="top">
+        <div class="container hero-content">
+            <span class="hero-badge">OFFICIAL INFORMATION PORTAL</span>
+            <h1>Travel Clearance Information Notice</h1>
+            <p class="subhead">Important Update for Candidates</p>
+            <p style="max-width: 600px;">This portal provides general information regarding final travel clearance procedures. Please review the details carefully.</p>
+            <div>
+                <a href="#main-notice" class="btn btn-primary" style="padding: 0.9rem 2.5rem;">🔵 View Full Notice</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN NOTICE ANCHOR -->
+    <div id="main-notice" style="position: relative; top: -30px;"></div>
+
+    <!-- INFORMATION SECTION (card) -->
+    <section>
+        <div class="container">
+            <h2>📄 Clearance Process Update</h2>
+            <div class="card info-paragraph">
+                <p>All candidates who have completed their documentation process are eligible to proceed to the final clearance stage.</p>
+                <p>Travel tickets are arranged by the employer organization.</p>
+                <p>As part of the final processing requirement, a clearance amount of <strong>47,000 PKR</strong> is displayed for informational purposes.</p>
+                <p>No additional amount is required beyond this stated figure.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEADLINE SECTION (highlighted card + countdown) -->
+    <section>
+        <div class="container">
+            <div class="deadline-card">
+                <h2 style="border-left-color: white; padding-left: 0; border-left: none; margin-bottom: 0.8rem;">⏰ Important Deadline</h2>
+                <div style="display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; justify-content: space-between;">
+                    <div class="deadline-meta">
+                        <p style="font-size: 1.3rem; font-weight: 600;"><span style="color: var(--navy);">Payment Deadline:</span> 27 February – 5:00 PM</p>
+                        <p style="background: #fff0dd; padding: 0.4rem 1.2rem; border-radius: 30px; display: inline-block;">
+                            ⚠️ Late Policy: If delayed beyond the stated time, an additional 10,000 PKR may apply.
+                        </p>
+                    </div>
+                    <div class="timer-wrapper">
+                        <div>
+                            <div class="timer-label">time remaining</div>
+                            <div id="countdownDisplay" class="timer-display">--:--:--</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOTICE BOX (red border) -->
+    <section style="padding-top: 0;">
+        <div class="container">
+            <div class="notice-box">
+                <p style="font-size: 1.2rem; display: flex; gap: 0.8rem; align-items: center;">
+                    <span style="font-size: 2rem;">⚠️</span> 
+                    <span>Please ensure all requirements are reviewed before the deadline.<br>This website provides informational content only.<br><strong>No payments are processed through this platform.</strong></span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BUTTONS ROW (completely removed as requested) -->
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 Travel Clearance Information Portal</p>
+            <p style="margin-top: 0.4rem; font-size: 0.9rem;">All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <!-- FRONTEND JAVASCRIPT (countdown, modal functions remain but no button calls them) -->
+    <script>
+        (function() {
+            // ---------- COUNTDOWN TIMER (static deadline: Feb 27, 2026 17:00:00) ----------
+            function updateCountdown() {
+                // Note: Month is 0-indexed in JS: February is 1. So Feb 27, 2026 => new Date(2026, 1, 27, 17, 0, 0)
+                const deadline = new Date(2026, 1, 27, 17, 0, 0); // 27-Feb-2026 17:00
+                const now = new Date();
+
+                // If the deadline has passed, show 00:00:00 or a message
+                let diffMs = deadline - now;
+                if (diffMs < 0) diffMs = 0;
+
+                const totalSeconds = Math.floor(diffMs / 1000);
+                const hours = Math.floor(totalSeconds / 3600);
+                const minutes = Math.floor((totalSeconds % 3600) / 60);
+                const seconds = totalSeconds % 60;
+
+                const disp = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                document.getElementById('countdownDisplay').innerText = disp;
+            }
+
+            // update immediately and then every second
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
+            // ---------- MODAL CONTROL (kept for structural integrity, but no trigger) ----------
+            window.openModal = function() {
+                document.getElementById('contactModal').style.display = 'flex';
+            };
+
+            window.closeModal = function() {
+                document.getElementById('contactModal').style.display = 'none';
+            };
+
+            // optional: close on escape
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    closeModal();
+                }
+            });
+
+            // ---------- scroll to top function (no button, but keep for completeness) ----------
+            window.scrollToTop = function() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            // ensure modal hidden at start
+            document.getElementById('contactModal').style.display = 'none';
+        })();
+    </script>
+
+    <!-- tiny extra safety for modal -->
+    <script>
+        document.getElementById('contactModal').style.display = 'none';
+    </script>
+</body>
+</html>
